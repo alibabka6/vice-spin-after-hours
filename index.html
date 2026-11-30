@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d0c">
+  <meta name="description" content="VICE SPIN — ночная аркада в атмосфере GTA VI и Solana. Демоколесо, один поворот и твой ритм Vice City.">
+  <title>VICE SPIN — After Hours</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="solana" viewBox="0 0 32 28"><path d="M7 2h25l-7 6H0zM0 11h25l7 6H7zM7 20h25l-7 6H0z" fill="currentColor"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v10H5a3 3 0 0 1-3-3V7m18 6h-5v4h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="audio-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="audio-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="spin-icon" viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2.4 5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 30 30"><path d="m15 0 3.2 11.8L30 15l-11.8 3.2L15 30l-3.2-11.8L0 15l11.8-3.2Z" fill="currentColor"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#spin-button">Перейти к вращению</a>
+  <header class="header">
+    <a class="brand" href="#top" aria-label="VICE SPIN — главная"><span class="brand-mark" aria-hidden="true">VI</span><span>VICE<span class="brand-light">SPIN</span></span></a>
+    <nav aria-label="Навигация"><a href="#play">Колесо</a><a href="#city">Vice City</a></nav>
+    <button class="wallet-button" disabled aria-disabled="true" title="Подключение кошелька отключено"><svg width="17" height="17" aria-hidden="true"><use href="#wallet"/></svg><span>Привязать кошелёк</span><span class="wallet-lock" aria-hidden="true">⌑</span></button>
+  </header>
+  <main>
+    <section class="arcade" id="play" aria-labelledby="page-title">
+      <div class="city-glimpse" aria-hidden="true"><img src="assets/city-panorama.jpg" alt="" width="3840" height="2160"><div></div></div>
+      <div class="hero-grid">
+        <div class="intro">
+          <div class="eyebrow"><span class="mode-dot"></span> AFTER HOURS CLUB <span class="eyebrow-separator">/</span> VOL. VI</div>
+          <h1 id="page-title"><span>VICE</span><span class="outline">AFTER</span><span class="lime">HOURS<span class="title-dot">.</span></span></h1>
+          <div class="intro-bottom"><p>Город засыпает.<br>Твоё колесо — только начинает.</p><span class="hero-stamp" aria-hidden="true"><svg width="40" height="40"><use href="#star"/></svg><span>PLAY<br>YOUR WAY</span></span></div>
+          <button class="spin-button" id="spin-button" type="button"><span id="spin-label">Крутить колесо</span><span class="spin-button-icon"><svg width="23" height="23" aria-hidden="true"><use href="#spin-icon"/></svg></span></button>
+          <div class="spin-hint"><span class="hint-key" aria-hidden="true">ENTER</span><span>Без ставок. Без подключения кошелька.</span></div>
+          <div class="collab"><span>GTA VI<br><small>INSPIRED</small></span><span class="collab-cross">×</span><svg width="25" height="22" aria-hidden="true"><use href="#solana"/></svg><span>SOLANA<br><small>SPIN CONCEPT</small></span></div>
+        </div>
+        <div class="machine">
+          <div class="machine-top"><div><svg width="18" height="16" aria-hidden="true"><use href="#solana"/></svg><span>THE LUCK ENGINE</span><span class="machine-version">V.06</span></div><button id="sound-button" class="sound-button" type="button" aria-label="Включить звук" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use id="sound-icon" href="#audio-off"/></svg><span id="sound-label">ЗВУК ВЫКЛ.</span></button></div>
+          <div class="wheel-stage" id="wheel-stage">
+            <div class="wheel-float-label" aria-hidden="true">ONE MORE<br><span>SPIN?</span></div>
+            <div class="wheel-guide" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
+            <div class="wheel-shell"><svg id="wheel" class="wheel" viewBox="0 0 640 640" role="img" aria-label="Колесо Solana с восемью демонстрационными секторами"></svg></div>
+            <div class="pointer" aria-hidden="true"><svg viewBox="0 0 42 60"><path d="M2 2h38v20L21 55 2 22Z" fill="#d5fa6c" stroke="#101410" stroke-width="3"/><path d="m13 13 8 13 8-13" fill="none" stroke="#374525" stroke-width="2"/></svg></div>
+            <button class="wheel-hub" id="hub-button" aria-label="Крутить колесо из центра" type="button"><span class="hub-icon" aria-hidden="true"><svg width="34" height="30"><use href="#solana"/></svg></span><strong>SPIN</strong><small>AFTER HOURS</small></button>
+          </div>
+          <div class="result-ticket" id="result-ticket"><div><span class="ticket-label">ТВОЙ РЕЗУЛЬТАТ</span><p class="result-value" id="result-value" aria-live="polite" aria-atomic="true">—<small>SOL</small></p></div><div class="ticket-meta"><span id="round-number">СПИН 00</span><span>ДЕМОРЕЖИМ</span></div><span class="ticket-star" aria-hidden="true">✳</span></div>
+          <div class="machine-progress" aria-hidden="true"><div id="progress-fill"></div></div>
+          <p class="result-message" id="result-message" aria-live="polite">Колесо готово. Жми, когда захочешь.</p>
+        </div>
+      </div>
+      <div class="session-bar"><div class="session-count"><span class="session-label">ТВОЯ СЕССИЯ</span><span class="session-number" id="session-count">00</span><span class="session-unit">спинов</span></div><div class="session-history" id="session-history" aria-label="Последние результаты"><span class="empty-history">Первый поворот — за тобой.</span></div><a class="city-link" href="#city"><span>ПО ТУ СТОРОНУ КОЛЕСА</span><span class="scroll-marker" aria-hidden="true"></span></a></div>
+    </section>
+
+    <section class="city-section" id="city" aria-labelledby="city-title">
+      <div class="city-heading"><div class="eyebrow">A POSTCARD FROM LEONIDA</div><span>GTA VI FAN EXPERIENCE</span></div>
+      <div class="city-poster"><img src="assets/hero-02.jpg" alt="Джейсон и Люсия на набережной Vice City" loading="lazy" width="3840" height="2160"><div class="poster-shade" aria-hidden="true"></div><div class="poster-type"><h2 id="city-title">SOMEWHERE<br>IN <span>VICE.</span></h2><p>Пальмы, ночные огни<br>и немного Solana.</p></div><span class="poster-label">LEONIDA · AFTER HOURS</span><div class="poster-sticker" aria-hidden="true">VI<span>DO NOT<br>DISTURB.</span></div></div>
+      <div class="city-bottom"><span>ARTWORK © ROCKSTAR GAMES</span><a href="#play">Вернуться к колесу<svg width="17" height="17" aria-hidden="true"><use href="#spin-icon"/></svg></a></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="footer-brand" href="#top">VICE<span>SPIN</span><svg width="17" height="17" aria-hidden="true"><use href="#star"/></svg></a><p>Неофициальный фан-концепт GTA VI и Solana.<br>Без ставок, подключения кошелька и начисления токенов.</p><span>© <span id="year">2026</span> AFTER HOURS CLUB</span></footer>
+</body>
+</html>
